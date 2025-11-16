@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Clientes</title>
+
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background: #34495e;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Listado de Clientes</h1>
+</header>
+
+<div class="container">
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+        </tr>
+        </thead>
+
+        <tbody id="tablaClientes"></tbody>
+    </table>
+
+</div>
+
+<script>
+    // Consumir la API REST
+    fetch("api/clientes")
+        .then(resp => resp.json())
+        .then(data => {
+            let tbody = document.getElementById("tablaClientes");
+
+            data.forEach(c => {
+                let fila = `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td>${c.nombre}</td>
+                        <td>${c.correo}</td>
+                        <td>${c.telefono}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += fila;
+            });
+        })
+        .catch(err => console.error("Error cargando clientes:", err));
+</script>
+
+</body>
+</html>

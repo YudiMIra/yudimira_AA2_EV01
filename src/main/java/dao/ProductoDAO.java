@@ -9,22 +9,40 @@ import utils.DbUtil;
 
 public class ProductoDAO {
 
-	public void insertar(Producto p) throws Exception {
-	    String sql = "INSERT INTO productos (nombre, descripcion, precio, stock, proveedor_id) VALUES (?, ?, ?, ?, ?)";
+    // -----------------------------
+    // Métodos usados por tu API
+    // -----------------------------
 
-	    Connection con = DbUtil.getConnection();
-	    PreparedStatement ps = con.prepareStatement(sql);
+    // API → productoDAO.getAllProductos();
+    public List<Producto> getAllProductos() throws Exception {
+        return listar();
+    }
 
-	    ps.setString(1, p.getNombre());
-	    ps.setString(2, p.getDescripcion());
-	    ps.setDouble(3, p.getPrecio());
-	    ps.setInt(4, p.getStock());
-	    ps.setInt(5, p.getProveedorId());
+    // API → productoDAO.insertProducto(producto);
+    public void insertProducto(Producto p) throws Exception {
+        insertar(p);
+    }
 
-	    ps.executeUpdate();
-	    ps.close();
-	    con.close();
-	}
+    // -----------------------------
+    // Métodos originales del DAO
+    // -----------------------------
+
+    public void insertar(Producto p) throws Exception {
+        String sql = "INSERT INTO productos (nombre, descripcion, precio, stock, proveedor_id) VALUES (?, ?, ?, ?, ?)";
+
+        Connection con = DbUtil.getConnection();
+        PreparedStatement ps = con.prepareStatement(sql);
+
+        ps.setString(1, p.getNombre());
+        ps.setString(2, p.getDescripcion());
+        ps.setDouble(3, p.getPrecio());
+        ps.setInt(4, p.getStock());
+        ps.setInt(5, p.getProveedorId());
+
+        ps.executeUpdate();
+        ps.close();
+        con.close();
+    }
 
     public List<Producto> listar() throws Exception {
         List<Producto> lista = new ArrayList<>();

@@ -7,20 +7,26 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO de Cliente.
- * Se encarga de realizar todas las operaciones CRUD contra la base de datos.
- * Cumple con el estándar MVC solicitado en el proyecto.
- *
- * Autor: Yudi Mira
- */
 public class ClienteDAO {
 
-    /**
-     * Obtiene todos los clientes almacenados en la base de datos.
-     *
-     * @return lista de clientes
-     */
+    // -----------------------------
+    // Métodos usados por tu API
+    // -----------------------------
+
+    // API → clienteDAO.getAllClientes();
+    public List<Cliente> getAllClientes() {
+        return listar();
+    }
+
+    // API → clienteDAO.insertCliente(cliente);
+    public boolean insertCliente(Cliente c) {
+        return guardar(c);
+    }
+
+    // -----------------------------
+    // Métodos originales del DAO
+    // -----------------------------
+
     public List<Cliente> listar() {
         List<Cliente> lista = new ArrayList<>();
         String sql = "SELECT * FROM clientes";
@@ -46,12 +52,6 @@ public class ClienteDAO {
         return lista;
     }
 
-    /**
-     * Guarda un nuevo cliente en la base de datos.
-     *
-     * @param c cliente a guardar
-     * @return true si se guarda correctamente
-     */
     public boolean guardar(Cliente c) {
         String sql = "INSERT INTO clientes (nombre, correo, telefono) VALUES (?, ?, ?)";
 
@@ -70,12 +70,6 @@ public class ClienteDAO {
         }
     }
 
-    /**
-     * Obtiene un cliente según su ID.
-     *
-     * @param id identificador del cliente
-     * @return Cliente encontrado o null
-     */
     public Cliente obtenerPorId(int id) {
         Cliente cliente = null;
         String sql = "SELECT * FROM clientes WHERE id=?";
@@ -102,12 +96,6 @@ public class ClienteDAO {
         return cliente;
     }
 
-    /**
-     * Actualiza un cliente existente.
-     *
-     * @param c cliente modificado
-     * @return true si se actualiza correctamente
-     */
     public boolean actualizar(Cliente c) {
         String sql = "UPDATE clientes SET nombre=?, correo=?, telefono=? WHERE id=?";
 
@@ -127,12 +115,6 @@ public class ClienteDAO {
         }
     }
 
-    /**
-     * Elimina un cliente según su ID.
-     *
-     * @param id identificador
-     * @return true si se elimina correctamente
-     */
     public boolean eliminar(int id) {
         String sql = "DELETE FROM clientes WHERE id=?";
 

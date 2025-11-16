@@ -8,8 +8,25 @@ import utils.DbUtil;
 
 public class ProveedorDAO {
 
+    // -----------------------------
+    // Métodos para API si los necesitas
+    // -----------------------------
+
+    public List<Proveedor> getAllProveedores() throws Exception {
+        return listar();
+    }
+
+    public void insertProveedor(Proveedor p) throws Exception {
+        insertar(p);
+    }
+
+    // -----------------------------
+    // Métodos originales
+    // -----------------------------
+
     public void insertar(Proveedor p) throws Exception {
         String sql = "INSERT INTO proveedores(nombre, telefono, direccion) VALUES (?, ?, ?)";
+
         try (Connection con = DbUtil.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -42,8 +59,10 @@ public class ProveedorDAO {
 
     public void eliminar(int id) throws Exception {
         String sql = "DELETE FROM proveedores WHERE id = ?";
+
         try (Connection con = DbUtil.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setInt(1, id);
             ps.executeUpdate();
         }

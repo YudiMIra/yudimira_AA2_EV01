@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Proveedores</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #8e44ad;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 12px rgba(0,0,0,0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        table thead {
+            background: #9b59b6;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 12px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            background: #2ecc71;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 17px;
+        }
+
+        .back-btn:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<header>Listado de Proveedores</header>
+
+<div class="container">
+
+    <h2>Proveedores registrados</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-proveedores"></tbody>
+    </table>
+
+    <a class="back-btn" href="/yudimira_AA2_EV02/index.html">⬅ Volver al menú</a>
+
+</div>
+
+<script>
+    fetch("/yudimira_AA2_EV02/api/proveedores")
+        .then(r => r.json())
+        .then(data => {
+            const tbody = document.getElementById("tabla-proveedores");
+            tbody.innerHTML = "";
+
+            data.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${p.id}</td>
+                        <td>${p.nombre}</td>
+                        <td>${p.telefono}</td>
+                        <td>${p.direccion}</td>
+                    </tr>
+                `;
+            });
+        });
+</script>
+
+</body>
+</html>
