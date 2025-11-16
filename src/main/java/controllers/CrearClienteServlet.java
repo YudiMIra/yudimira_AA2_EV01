@@ -1,43 +1,47 @@
 package controllers;
 
-import utils.DbUtil;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.*;
-import java.io.IOException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
+import dao.ClienteDAO;
+import models.Cliente;
 
+import javax.servlet.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.WebServlet;
+
+import java.io.IOException;
+
+/**
+ * Servlet encargado de registrar un nuevo cliente.
+ * Recibe los datos desde el formulario y los envía al DAO.
+ *
+ * Autor: Yudi Mira
+ */
 
 public class CrearClienteServlet extends HttpServlet {
-	
-	  private static final long serialVersionUID = 1L; // opcional
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        request.setCharacterEncoding("UTF-8");
-
+        // Obtener valores enviados desde el formulario
         String nombre = request.getParameter("nombre");
         String correo = request.getParameter("correo");
         String telefono = request.getParameter("telefono");
 
-        String sql = "INSERT INTO clientes(nombre, correo, telefono) VALUES (?, ?, ?)";
-
-        try (Connection conn = DbUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, nombre);
-            ps.setString(2, correo);
-            ps.setString(3, telefono);
-            ps.executeUpdate();
-
-            // Evita que se duplique al refrescar
-            response.sendRedirect(request.getContextPath() + "/listarClientes");
-
-        } catch (Exception e) {
-            throw new ServletException("Error al crear cliente", e);
+        // Validación mínima
+        if (nombre == null || nombre.trim().isEmpty()) {
+            request.setAttribute("error", "El nombre es obligatorio");
+            request.getRequestDispatcher("formularioCliente.jsp").forward(request, response);
+            return;
         }
+
+        Cliente cliente = new Cliente(nombre, correo, telefono);
+
+        ClienteDAO dao = new ClienteDAO();
+        dao.guardar(cliente);
+
+        // Mensaje para mostrar en la vista
+        request.getSession().setAttribute("mensaje", "Cliente registrado correctamente");
+
+        response.sendRedirect("listarClientes");
     }
 }

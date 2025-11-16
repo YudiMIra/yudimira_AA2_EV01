@@ -7,6 +7,10 @@
 
     <display-name>yudimira_AA2_EV02</display-name>
 
+    <!-- ============================= -->
+    <!--        MÓDULO CLIENTES        -->
+    <!-- ============================= -->
+
     <!-- Listar clientes -->
     <servlet>
         <servlet-name>ListarClientesServlet</servlet-name>
@@ -27,6 +31,26 @@
         <url-pattern>/crearCliente</url-pattern>
     </servlet-mapping>
 
+    <!-- Editar cliente (NUEVO) -->
+    <servlet>
+        <servlet-name>EditarClienteServlet</servlet-name>
+        <servlet-class>controllers.EditarClienteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditarClienteServlet</servlet-name>
+        <url-pattern>/editarCliente</url-pattern>
+    </servlet-mapping>
+
+    <!-- Actualizar cliente (NUEVO) -->
+    <servlet>
+        <servlet-name>ActualizarClienteServlet</servlet-name>
+        <servlet-class>controllers.ActualizarClienteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ActualizarClienteServlet</servlet-name>
+        <url-pattern>/actualizarCliente</url-pattern>
+    </servlet-mapping>
+
     <!-- Eliminar cliente -->
     <servlet>
         <servlet-name>EliminarClienteServlet</servlet-name>
@@ -36,67 +60,81 @@
         <servlet-name>EliminarClienteServlet</servlet-name>
         <url-pattern>/eliminarCliente</url-pattern>
     </servlet-mapping>
-    
-    <!-- PRODUCTOS -->
-<servlet>
-    <servlet-name>ListarProductosServlet</servlet-name>
-    <servlet-class>controllers.ListarProductosServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>ListarProductosServlet</servlet-name>
-    <url-pattern>/listarProductos</url-pattern>
-</servlet-mapping>
 
-<servlet>
-    <servlet-name>CrearProductoServlet</servlet-name>
-    <servlet-class>controllers.CrearProductoServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>CrearProductoServlet</servlet-name>
-    <url-pattern>/crearProducto</url-pattern>
-</servlet-mapping>
 
-<servlet>
-    <servlet-name>EliminarProductoServlet</servlet-name>
-    <servlet-class>controllers.EliminarProductoServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>EliminarProductoServlet</servlet-name>
-    <url-pattern>/eliminarProducto</url-pattern>
-</servlet-mapping>
+    <!-- ============================= -->
+    <!--        MÓDULO PRODUCTOS       -->
+    <!-- ============================= -->
 
-<!-- PROVEEDORES -->
+    <!-- Listar productos -->
+    <servlet>
+        <servlet-name>ListarProductosServlet</servlet-name>
+        <servlet-class>controllers.ListarProductosServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListarProductosServlet</servlet-name>
+        <url-pattern>/listarProductos</url-pattern>
+    </servlet-mapping>
 
-<!-- Listar proveedores -->
-<servlet>
-    <servlet-name>ListarProveedoresServlet</servlet-name>
-    <servlet-class>controllers.ListarProveedoresServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>ListarProveedoresServlet</servlet-name>
-    <url-pattern>/listarProveedores</url-pattern>
-</servlet-mapping>
+    <!-- Crear producto -->
+    <servlet>
+        <servlet-name>CrearProductoServlet</servlet-name>
+        <servlet-class>controllers.CrearProductoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CrearProductoServlet</servlet-name>
+        <url-pattern>/crearProducto</url-pattern>
+    </servlet-mapping>
 
-<!-- Crear proveedor -->
-<servlet>
-    <servlet-name>CrearProveedoresServlet</servlet-name>
-    <servlet-class>controllers.CrearProveedoresServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>CrearProveedoresServlet</servlet-name>
-    <url-pattern>/crearProveedor</url-pattern>
-</servlet-mapping>
+    <!-- Eliminar producto -->
+    <servlet>
+        <servlet-name>EliminarProductoServlet</servlet-name>
+        <servlet-class>controllers.EliminarProductoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EliminarProductoServlet</servlet-name>
+        <url-pattern>/eliminarProducto</url-pattern>
+    </servlet-mapping>
 
-<!-- Eliminar proveedor -->
-<servlet>
-    <servlet-name>EliminarProveedoresServlet</servlet-name>
-    <servlet-class>controllers.EliminarProveedoresServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>EliminarProveedoresServlet</servlet-name>
-    <url-pattern>/eliminarProveedor</url-pattern>
-</servlet-mapping>
 
+    <!-- ============================= -->
+    <!--       MÓDULO PROVEEDORES      -->
+    <!-- ============================= -->
+
+    <!-- Listar proveedores -->
+    <servlet>
+        <servlet-name>ListarProveedoresServlet</servlet-name>
+        <servlet-class>controllers.ListarProveedoresServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListarProveedoresServlet</servlet-name>
+        <url-pattern>/listarProveedores</url-pattern>
+    </servlet-mapping>
+
+    <!-- Crear proveedor -->
+    <servlet>
+        <servlet-name>CrearProveedoresServlet</servlet-name>
+        <servlet-class>controllers.CrearProveedoresServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CrearProveedoresServlet</servlet-name>
+        <url-pattern>/crearProveedor</url-pattern>
+    </servlet-mapping>
+
+    <!-- Eliminar proveedor -->
+    <servlet>
+        <servlet-name>EliminarProveedoresServlet</servlet-name>
+        <servlet-class>controllers.EliminarProveedoresServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EliminarProveedoresServlet</servlet-name>
+        <url-pattern>/eliminarProveedor</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- ============================= -->
+    <!--        ARCHIVOS DE INICIO     -->
+    <!-- ============================= -->
     <welcome-file-list>
         <welcome-file>index.html</welcome-file>
         <welcome-file>clientes.jsp</welcome-file>

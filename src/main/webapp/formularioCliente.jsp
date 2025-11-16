@@ -1,149 +1,66 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<!--
+    Página JSP que contiene el formulario para registrar un nuevo cliente.
+    Se envía la información al servlet CrearCliente por método POST.
+    Autor: Yudi Mira
+-->
+
 <!DOCTYPE html>
-<html lang="es">
+<html>
 <head>
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        background: #f5f7fa;
-        margin: 0;
-        padding: 30px;
-        color: #333;
-    }
-
-    h1, h2 {
-        text-align: center;
-        color: #2c3e50;
-    }
-
-    .container {
-        width: 80%;
-        margin: 0 auto;
-    }
-
-    /* Tabla elegante */
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-        background: white;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        border-radius: 8px;
-        overflow: hidden;
-    }
-
-    th {
-        background: #34495e;
-        color: white;
-        padding: 12px;
-        text-align: left;
-        font-size: 14px;
-    }
-
-    td {
-        padding: 12px;
-        border-bottom: 1px solid #eaeaea;
-    }
-
-    tr:hover {
-        background: #f1f1f1;
-    }
-
-    /* Links */
-    a {
-        color: #2980b9;
-        text-decoration: none;
-        font-weight: bold;
-    }
-
-    a:hover {
-        color: #1c5986;
-    }
-
-    /* Botón */
-    .btn {
-        display: inline-block;
-        padding: 8px 15px;
-        background: #3498db;
-        color: white;
-        border-radius: 6px;
-        text-decoration: none;
-        transition: 0.3s;
-    }
-
-    .btn:hover {
-        background: #2773a5;
-    }
-
-    /* Formulario */
-    .form-box {
-        width: 40%;
-        margin: 40px auto;
-        padding: 25px;
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    label {
-        font-weight: bold;
-        display: block;
-        margin-top: 10px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="number"] {
-        width: 100%;
-        padding: 8px;
-        margin-top: 5px;
-        border-radius: 5px;
-        border: 1px solid #ccc;
-        box-sizing: border-box;
-    }
-
-    input[type="submit"] {
-        margin-top: 15px;
-        width: 100%;
-        background: #27ae60;
-        color: white;
-        padding: 10px;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        cursor: pointer;
-    }
-
-    input[type="submit"]:hover {
-        background: #1e7f47;
-    }
-</style>
-
-    <meta charset="UTF-8">
     <title>Registrar Cliente</title>
+
+    <!-- Estilos con Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
 </head>
-<body>
-    <div class="form-box">
-    <h2>Registrar Cliente</h2>
+<body class="bg-light">
 
-    <form action="${pageContext.request.contextPath}/crearCliente" method="post">
+<div class="container mt-5">
 
-        <label>Nombre:</label>
-        <input type="text" name="nombre" required>
+    <!-- Tarjeta principal del formulario -->
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4 text-primary">Registrar Cliente</h2>
 
-        <label>Correo:</label>
-        <input type="email" name="correo">
+        <!-- Formulario que envía los datos al servlet CrearCliente -->
+        <form action="${pageContext.request.contextPath}/crearCliente" method="post">
 
-        <label>Teléfono:</label>
-        <input type="text" name="telefono">
+            <!-- Campo: nombre -->
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input type="text" name="nombre" required class="form-control">
+            </div>
 
-        <input type="submit" value="Guardar">
-    </form>
+            <!-- Campo: correo -->
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input type="email" name="correo" class="form-control">
+            </div>
 
-    
-    <br>
-    <a class="btn" href="${pageContext.request.contextPath}/listarClientes">Ver clientes</a>
+            <!-- Campo: teléfono -->
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="text" name="telefono" class="form-control">
+            </div>
+
+            <!-- Botón para guardar -->
+            <button type="submit" class="btn btn-success w-100">
+                Guardar Cliente
+            </button>
+
+        </form>
+
+        <!-- Enlace para volver a la lista de clientes -->
+        <a href="${pageContext.request.contextPath}/listarClientes"
+           class="btn btn-link mt-3 text-decoration-none">
+            ← Volver a la lista
+        </a>
+    </div>
+
 </div>
+
 </body>
 </html>
