@@ -103,4 +103,34 @@ public class UsuarioDAO {
             return false;
         }
     }
+
+    // *** LOGIN ***
+    public Usuario login(String username, String password) {
+
+        String sql = "SELECT * FROM usuarios WHERE username = ? AND password = ?";
+
+        try (Connection conn = DbUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, username);
+            ps.setString(2, password);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Usuario u = new Usuario();
+                    u.setId(rs.getInt("id"));
+                    u.setUsername(rs.getString("username"));
+                    u.setPassword(rs.getString("password"));
+                    u.setFullname(rs.getString("fullname"));
+                    u.setRole(rs.getString("role"));
+                    return u;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return null; // no encontrado
+    }
 }
